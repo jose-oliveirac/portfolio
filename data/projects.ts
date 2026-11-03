@@ -2,6 +2,7 @@ import type { StaticImageData } from "next/image";
 import cruzeiro from "@/public/projects/cruzeiro.jpg";
 import tera from "@/public/projects/tera.jpg";
 import hidrolink from "@/public/projects/hidrolink.jpg";
+import verum from "@/public/projects/verum.jpg";
 import type { Localized } from "./experience";
 
 export type Project = {
@@ -57,6 +58,19 @@ export const projects: Project[] = [
     image: hidrolink,
     featured: true,
   },
+
+  {
+    title: "Verum",
+    description: {
+      pt: "Sistema de gestão acadêmica e operacional da UniEvangélica, com painel para a administração e telas de celular para alunos e colaboradores: cadastros, agenda de eventos, presença por QR Code e alertas de manutenção. No estágio na Fábrica de Tecnologias Turing, investigo e corrijo bugs de interface em uma base de código compartilhada com o time. O projeto está em fase final de desenvolvimento.",
+      en: "UniEvangélica's academic and operations management system, with an admin dashboard and mobile screens for students and staff: records, event schedules, QR Code attendance and maintenance alerts. During my internship at Fábrica de Tecnologias Turing, I track down and fix interface bugs in a codebase shared with the team. The project is in its final stage of development.",
+    },
+    stack: ["React", "JavaScript", "Vitest", "Sass"],
+    image: verum,
+    inProgress: true,
+    featured: true,
+  },
+
   {
     title: "Netflix Clone",
     description: {
