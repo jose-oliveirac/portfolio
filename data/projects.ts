@@ -3,6 +3,7 @@ import cruzeiro from "@/public/projects/cruzeiro.jpg";
 import tera from "@/public/projects/tera.jpg";
 import hidrolink from "@/public/projects/hidrolink.jpg";
 import verum from "@/public/projects/verum.jpg";
+import alecrimVet from "@/public/projects/alecrim-vet.jpg";
 import type { Localized } from "./experience";
 
 export type Project = {
@@ -68,6 +69,19 @@ export const projects: Project[] = [
     stack: ["React", "JavaScript", "Vitest", "Sass"],
     image: verum,
     inProgress: true,
+    featured: true,
+  },
+
+  {
+    title: "Alecrim Vet",
+    description: {
+      pt: "Landing page de uma clínica veterinária fictícia, feita para o meu portfólio. Um seletor \"cão ou gato\" troca a foto, a cor de destaque e o título, espalhando a mudança pela página com a View Transitions API. Tem cards 3D, uma trilha de pegadas que avança com a rolagem e galeria com lightbox, tudo em CSS puro com design tokens e HTML pré-renderizado.",
+      en: "A landing page for a fictional veterinary clinic, built for my portfolio. A \"dog or cat\" switch changes the photo, the accent color and the headline, spreading the change across the page with the View Transitions API. It has 3D cards, a paw-print trail that moves with the scroll and a gallery with a lightbox, all in pure CSS with design tokens and pre-rendered HTML.",
+    },
+    stack: ["React", "TypeScript", "Vite", "CSS"],
+    repo: "https://github.com/jose-oliveirac/alecrim-vet",
+    live: "https://alecrimvet.vercel.app",
+    image: alecrimVet,
     featured: true,
   },
 
