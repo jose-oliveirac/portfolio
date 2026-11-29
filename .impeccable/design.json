@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T00:00:00Z",
+  "title": "Design System: JH-01",
+  "extensions": {
+    "colorMeta": {
+      "safety-orange": { "role": "primary", "displayName": "Safety Orange", "canonical": "#ff6a00", "tonalRamp": ["#3d1400", "#5e2100", "#8f3a00", "#c24d00", "#e45f00", "#ff6a00", "#ff9a52", "#ffd2b0"] },
+      "charcoal-900": { "role": "neutral", "displayName": "Charcoal", "canonical": "#16181b", "tonalRamp": ["#0f1113", "#16181b", "#22262a", "#2c3136", "#3a4046", "#4f565d", "#9aa1a9", "#aab0b7"] },
+      "bone-100": { "role": "neutral", "displayName": "Bone Keycap", "canonical": "#e6e2d9", "tonalRamp": ["#5a554b", "#7a7468", "#948d7e", "#b3ad9f", "#cfcabf", "#e6e2d9", "#f0ede6", "#f5f2eb"] },
+      "screen-glass": { "role": "neutral", "displayName": "Screen Glass", "canonical": "#090b0c" },
+      "phosphor": { "role": "secondary", "displayName": "Phosphor", "canonical": "#ece8dd" },
+      "led-on": { "role": "tertiary", "displayName": "Status LED", "canonical": "#41d17d" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The name on the screen glass, and a loaded project's title." },
+      "section-title": { "displayName": "Plate Title", "purpose": "Silkscreened section titles." },
+      "legend": { "displayName": "Legend", "purpose": "Keycaps, readout labels, status lines, plate codes." },
+      "heading": { "displayName": "Heading", "purpose": "Roles, project names, contact doors (Geist)." },
+      "body": { "displayName": "Body", "purpose": "Every paragraph a visitor reads (Geist)." }
+    },
+    "shadows": [
+      { "name": "chassis", "value": "inset 0 1px 0 rgb(255 255 255 / 0.06), 0 24px 48px -24px rgb(0 0 0 / 0.55)", "purpose": "Machined top edge and a soft drop to the desk." },
+      { "name": "well", "value": "inset 0 2px 6px rgb(0 0 0 / 0.45), inset 0 -1px 0 rgb(255 255 255 / 0.05)", "purpose": "Recess cut into a plate (screen, knob, readouts)." },
+      { "name": "key-rest", "value": "0 4px 0 0 var(--key-side), 0 7px 10px -2px rgb(0 0 0 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.55)", "purpose": "Keycap wall plus its soft shadow on the plate." },
+      { "name": "key-pressed", "value": "0 1px 0 0 var(--key-side), 0 2px 4px -1px rgb(0 0 0 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.4)", "purpose": "Key travelled down 3px." }
+    ],
+    "motion": [
+      { "name": "duration-instant", "value": "70ms", "purpose": "Key travel." },
+      { "name": "duration-fast", "value": "150ms", "purpose": "Hover, knob rotation." },
+      { "name": "duration-moderate", "value": "240ms", "purpose": "Disclosure unfold." },
+      { "name": "duration-slow", "value": "420ms", "purpose": "Larger state changes." },
+      { "name": "duration-expressive", "value": "700ms", "purpose": "Screen re-render and scan reveal." },
+      { "name": "easing-productive", "value": "cubic-bezier(0.2, 0, 0.38, 0.9)", "purpose": "Clicks, keys, menus." },
+      { "name": "easing-expressive", "value": "cubic-bezier(0.4, 0.14, 0.3, 1)", "purpose": "Screen and section moments." },
+      { "name": "easing-settle", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Exponential ease-out." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Key",
+      "kind": "button",
+      "refersTo": "key",
+      "description": "Bone keycap: a link or a button with a corner glyph and a legend; travels 3px when pressed.",
+      "html": "<button class=\"ds-key\"><svg class=\"ds-key-glyph\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><circle cx=\"8\" cy=\"8\" r=\"4.5\"/></svg><span>SOBRE</span></button>",
+      "css": ".ds-key{position:relative;display:inline-flex;align-items:flex-end;min-height:56px;min-width:120px;padding:28px 12px 10px;border:0;border-radius:10px;background:#e6e2d9;color:#1b1c1f;font:400 12px/1.2 'Martian Mono',ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 4px 0 0 #948d7e,0 7px 10px -2px rgb(0 0 0/.45),inset 0 1px 0 rgb(255 255 255/.55);transition:translate 70ms cubic-bezier(.2,0,.38,.9),box-shadow 70ms cubic-bezier(.2,0,.38,.9)}.ds-key:hover{background:#ece9e2}.ds-key:active{translate:0 3px;box-shadow:0 1px 0 0 #948d7e,0 2px 4px -1px rgb(0 0 0/.45),inset 0 1px 0 rgb(255 255 255/.4)}.ds-key:focus-visible{outline:2px solid #ff6a00;outline-offset:5px}.ds-key-glyph{position:absolute;top:10px;right:10px;width:14px;height:14px;opacity:.7}"
+    },
+    {
+      "name": "Action Key",
+      "kind": "button",
+      "refersTo": "key-action",
+      "description": "The one safety-orange key: hire, résumé, the selected step.",
+      "html": "<button class=\"ds-key-action\">CONTRATAR</button>",
+      "css": ".ds-key-action{display:inline-flex;align-items:flex-end;min-height:80px;min-width:240px;padding:28px 12px 10px;border:0;border-radius:10px;background:#ff6a00;color:#1b1c1f;font:400 12px/1.2 'Martian Mono',ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 4px 0 0 #8f3a00,0 7px 10px -2px rgb(0 0 0/.45),inset 0 1px 0 rgb(255 255 255/.55);transition:translate 70ms,box-shadow 70ms}.ds-key-action:active{translate:0 3px;box-shadow:0 1px 0 0 #8f3a00,0 2px 4px -1px rgb(0 0 0/.45)}.ds-key-action:focus-visible{outline:2px solid #ff6a00;outline-offset:5px}"
+    },
+    {
+      "name": "Readout",
+      "kind": "custom",
+      "refersTo": "readout",
+      "description": "A label and value in a recessed well.",
+      "html": "<dl class=\"ds-readout\"><dt>LOCAL</dt><dd>Anápolis · GO · Brasil</dd></dl>",
+      "css": ".ds-readout{margin:0;padding:12px 16px;border-radius:10px;background:#0f1113;box-shadow:inset 0 2px 6px rgb(0 0 0/.45),inset 0 -1px 0 rgb(255 255 255/.05)}.ds-readout dt{font:400 12px/1.2 'Martian Mono',monospace;letter-spacing:.12em;color:#9aa1a9}.ds-readout dd{margin:6px 0 0;font:400 14px/1.4 'Martian Mono',monospace;color:#e6e2d9;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Engraved Label",
+      "kind": "chip",
+      "refersTo": "engraved-label",
+      "description": "A technology name, engraved rather than raised: nothing to press.",
+      "html": "<span class=\"ds-engraved\">TypeScript</span>",
+      "css": ".ds-engraved{display:inline-flex;padding:4px 10px;border:1px solid #4f565d;border-radius:6px;font:400 12px/1.3 'Martian Mono',monospace;letter-spacing:.025em;color:#aab0b7}"
+    },
+    {
+      "name": "Screen",
+      "kind": "custom",
+      "refersTo": "screen",
+      "description": "Dark glass well with a phosphor status line; in the app it hosts the live ASCII WebGL render.",
+      "html": "<div class=\"ds-screen\"><p class=\"ds-screen-status\"><span class=\"ds-led\"></span>TELA · RENDER ASCII AO VIVO</p><pre class=\"ds-screen-glyphs\">  .:-=+*#%@%#*+=-:.\n .:=*#@@@@@@@#*=:.\n  .:-=+*#%@%#*+=-:.</pre></div>",
+      "css": ".ds-screen{padding:20px;border-radius:14px;background:#090b0c;color:#ece8dd;box-shadow:inset 0 2px 6px rgb(0 0 0/.45)}.ds-screen-status{display:flex;align-items:center;gap:8px;margin:0 0 12px;font:400 12px/1.2 'Martian Mono',monospace;letter-spacing:.12em}.ds-led{width:8px;height:8px;border-radius:999px;background:#41d17d}.ds-screen-glyphs{margin:0;font:12px/12px 'Martian Mono',monospace;color:#ece8dd}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Instrument You Play",
+    "overview": "The portfolio is a single creator-hardware desk instrument, seen at one scale and from one point of view: a machined charcoal chassis (a bone chassis in the light theme), bone and putty keycaps with dye-sublimated mono legends, a knurled aluminium knob, one safety-orange key, and a dark-glass screen on which a WebGL scene renders live in typewriter glyphs. The first viewport is the instrument's top plate; the sections below it are further plates of the same machine. Visitors play it (turn the knob, press keys, step the sequencer) rather than scrolling past decoration.",
+    "keyCharacteristics": [
+      "One world owns the page: chassis, keys, knob, screen and readouts are the components, not ornaments on a template.",
+      "The screen is the only place light lives: phosphor glyphs on glass, never glow on the chassis.",
+      "Safety orange is reserved for the action that matters (hire, the résumé, the active step).",
+      "Mono legends name things; a sans carries every sentence a visitor actually reads.",
+      "Every control has full keyboard parity and a still state for reduced motion."
+    ],
+    "rules": [
+      { "name": "The One Door Rule", "body": "Safety orange marks only the action that matters. In the first viewport exactly one element is orange: the hire key.", "section": "colors" },
+      { "name": "The No Amber Rule", "body": "The screen is bone-white phosphor on dark glass, never an amber LCD. The person this portfolio belongs to rejected warm accents on blue, and amber reads as that.", "section": "colors" },
+      { "name": "The Legend Rule", "body": "Mono names things and Geist explains them. A sentence longer than a label is set in Geist.", "section": "typography" },
+      { "name": "The Key Travel Rule", "body": "Pressing is shown by travel, never by color alone. :active and [data-pressed] move the face down 3px and collapse the wall.", "section": "elevation" },
+      { "name": "The Light Lives in the Screen Rule", "body": "No glows, gradients or neon on the chassis. Light only exists as phosphor on glass, plus the LED.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do build new surfaces as plates of the same instrument: chassis, wells, keys, readouts.",
+      "Do keep safety orange for the one action that matters on each view.",
+      "Do give every control keyboard parity and a reduced-motion still state.",
+      "Do set reading text in Geist at 60–68ch, and labels in Martian Mono.",
+      "Do run npm run tokens after editing design-system/tokens.json. Never edit app/tokens.css by hand."
+    ],
+    "donts": [
+      "Don't add amber, neon glows, gradients or glass blur to the chassis.",
+      "Don't use primitives (--p-*) inside components. Go through the semantic or component tokens.",
+      "Don't convey state by color alone. Pair it with travel, a latch, a label or a glyph.",
+      "Don't add eyebrows or kickers above headings. Plate codes sit beside titles and hide on phones.",
+      "Don't use Unicode characters as icons. Draw them as SVG glyphs in the 1.5px stroke set (components/instrument/Glyph.tsx)."
+    ]
+  }
+}

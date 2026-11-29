@@ -10,4 +10,6 @@ export const stack: string[] = [
   "Tailwind CSS",
   "Git",
   "Docker",
+  "Jest",
+  "Node.js",
 ];

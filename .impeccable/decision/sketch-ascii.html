@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>ASCII</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;background:#04070d;color:#7fe7ff;font-family:"Courier New",monospace;overflow:hidden;display:grid;grid-template-columns:1fr 1fr}
+pre{font-size:12px;line-height:12px;color:#7fe7ff;padding:40px;white-space:pre}
+.r{padding:120px 60px 0 40px}
+h1{font-size:96px;line-height:1;color:#e6f7ff;font-weight:700}
+.s{font-size:28px;margin-top:24px;color:#7fe7ff}
+.a{display:flex;gap:24px;margin-top:56px}
+.a div{font-size:28px;padding:12px 22px;border:2px solid #7fe7ff}
+.a div:first-child{background:#7fe7ff;color:#04070d}
+.nav{position:absolute;top:24px;right:40px;font-size:24px;color:#2a3a52}
+</style></head><body>
+<pre id="p"></pre>
+<div class="r"><h1>JOSÉ<br>HENRIQUE_</h1><p class="s">&gt; front-end · design→código · segurança</p>
+<div class="a"><div>[ currículo ]</div><div>[ projeto ]</div></div></div>
+<div class="nav">01 sobre  02 exp  03 projetos  04 contato</div>
+<script>
+const ramp=" .:-=+*#%@";let o="";for(let y=0;y<68;y++){let l="";for(let x=0;x<96;x++){const dx=(x-48)/34,dy=(y-34)/30;const d=dx*dx+dy*dy;let v=d<1?Math.max(0,1-d)*(0.6+0.4*Math.sin(x*0.3+y*0.2)):0;l+=ramp[Math.min(9,Math.floor(v*10))];}o+=l+"\n";}document.getElementById("p").textContent=o;
+</script>
+</body></html>
