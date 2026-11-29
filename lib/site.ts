@@ -11,3 +11,7 @@ export const siteUrl =
     : "http://localhost:3000");
 
 export const locales = ["pt", "en"] as const;
+
+/** Where both audiences end up: the résumé (roles) and the inbox (projects). */
+export const resumeHref = "/curriculo-jose-henrique-castro.pdf";
+export const email = "jhenriquedevelop@gmail.com";

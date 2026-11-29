@@ -1,48 +1,52 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { KeyButton } from "@/components/instrument/Key";
 
 type CopyEmailButtonProps = {
   email: string;
   label: string;
   copiedLabel: string;
+  failedLabel: string;
+  className?: string;
 };
 
-export function CopyEmailButton({ email, label, copiedLabel }: CopyEmailButtonProps) {
-  const [copied,setCopied] = useState(false);
+type Status = "idle" | "copied" | "failed";
 
+/**
+ * A key that copies the email. It latches down while "copied" shows, and says so out loud
+ * (live region). If the clipboard is blocked, it tells the visitor to select the address instead.
+ */
+export function CopyEmailButton({ email, label, copiedLabel, failedLabel, className }: CopyEmailButtonProps) {
+  const [status, setStatus] = useState<Status>("idle");
+  const timer = useRef<number>(undefined);
 
-  const copyEmail = async () =>{
-      await navigator.clipboard.writeText(email); 
-    setCopied(true)
-    
-    setTimeout(() => {
-    setCopied(false)
-}, 2000);
-  }
-  
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  const copyEmail = async () => {
+    window.clearTimeout(timer.current);
+    try {
+      await navigator.clipboard.writeText(email);
+      setStatus("copied");
+      timer.current = window.setTimeout(() => setStatus("idle"), 2400);
+    } catch {
+      setStatus("failed");
+    }
+  };
+
   return (
-    <button
-      type="button"
-      onClick={copyEmail}
-      className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-accent px-5 text-sm font-medium text-on-accent transition-colors hover:bg-accent-hover"
-    >
-      {/* Only exists while copied, so the pop animation replays on every click */}
-      {copied && (
-        <svg
-          aria-hidden
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={3}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="size-4 animate-pop"
-        >
-          <path d="M5 12l5 5L20 7" />
-        </svg>
-      )}
-      {copied ? copiedLabel : label}
-    </button>
+    <div className={className}>
+      <KeyButton
+        legend={status === "copied" ? copiedLabel : label}
+        glyph={status === "copied" ? "check" : "copy"}
+        variant="glass"
+        pressed={status === "copied"}
+        onClick={copyEmail}
+        className="w-full"
+      />
+      <p role="status" className="mt-2 min-h-5 text-sm text-fg-2">
+        {status === "failed" ? failedLabel : ""}
+      </p>
+    </div>
   );
 }

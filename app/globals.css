@@ -1,155 +1,83 @@
 @import "tailwindcss";
+@import "./tokens.css";
 
 /*
- * Dark mode is driven by a `.dark` class on <html> (set by next-themes in step 5),
- * not by the OS preference. This lets the visitor override it with the toggle.
+ * JH-01 design system.
+ * Tokens live in design-system/tokens.json and are generated into ./tokens.css (npm run tokens).
+ * This file maps them to Tailwind and defines the instrument's materials (chassis, keys,
+ * knob, screen). Components only use semantic and component tokens, never primitives.
  */
+
+/* Dark mode is a `.dark` class on <html> (next-themes), so the visitor's toggle wins over the OS */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ---------- Design tokens ---------- */
-
-/* Light theme: white with Cruzeiro royal blue */
-:root {
-  --background: #f7f9fe;
-  --surface: #ffffff;
-  --line: #d8e0f0;
-  --foreground: #0f172a;
-  --muted: #475569;
-  --accent: #1e40af;
-  --accent-hover: #1e3a8a;
-  --on-accent: #ffffff;
-}
-
-/* Dark theme (default): deep Cruzeiro blue night sky */
-.dark {
-  --background: #040c27;
-  --surface: #0a1942;
-  --line: #172c62;
-  --foreground: #eef3ff;
-  --muted: #a3b4d6;
-  --accent: #5b8dff;
-  --accent-hover: #8db0ff;
-  --on-accent: #040c27;
-}
-
-/*
- * @theme turns tokens into Tailwind classes:
- * --color-surface -> bg-surface, text-surface, border-surface...
- */
 @theme inline {
-  --color-background: var(--background);
-  --color-surface: var(--surface);
-  --color-line: var(--line);
-  --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
-  --color-accent: var(--accent);
-  --color-accent-hover: var(--accent-hover);
-  --color-on-accent: var(--on-accent);
+  /* Semantic colors: they switch with the theme */
+  --color-page: var(--surface-page);
+  --color-chassis: var(--surface-chassis);
+  --color-panel: var(--surface-panel);
+  --color-well: var(--surface-well);
+  --color-line: var(--border-default);
+  --color-line-strong: var(--border-strong);
+  --color-fg: var(--text-primary);
+  --color-fg-2: var(--text-secondary);
+  --color-fg-3: var(--text-tertiary);
+  --color-action: var(--action);
+  --color-action-text: var(--action-text);
+  --color-focus: var(--focus);
+  --color-led: var(--status-on);
+  --color-screen: var(--screen-bg);
+  --color-screen-ink: var(--screen-ink);
+  --color-glass: var(--surface-glass);
 
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Component colors: the same in both themes (keys and screens are physical objects) */
+  --color-key: var(--c-key-face);
+  --color-key-alt: var(--c-key-face-alt);
+  --color-key-side: var(--c-key-side);
+  --color-key-legend: var(--c-key-legend);
+  --color-glass: var(--c-screen-glass);
+  --color-phosphor: var(--c-screen-ink);
+  --color-phosphor-dim: var(--c-screen-dim);
 
-  /* Fluid display size for the hero name: 44px on phones up to 88px on desktop */
-  --text-display: clamp(2.75rem, 1.9rem + 4.2vw, 5.5rem);
-  --text-display--line-height: 1;
-  --text-display--letter-spacing: -0.035em;
+  --font-legend: var(--p-font-legend);
+  --font-text: var(--p-font-text);
+  --font-sans: var(--p-font-text);
+  --font-mono: var(--p-font-legend);
 
-  /* Background stars slowly dim and come back */
-  --animate-twinkle: twinkle 5s ease-in-out infinite;
+  --radius-key: var(--p-radius-key);
+  --radius-screen: var(--p-radius-screen);
+  --radius-chassis: var(--p-radius-chassis);
 
-  @keyframes twinkle {
-    50% {
-      opacity: 0.1;
-    }
-  }
+  --ease-productive: var(--p-easing-productive);
+  --ease-expressive: var(--p-easing-expressive);
+  --ease-settle: var(--p-easing-settle);
 
-  /* Copy button: the check mark pops in (grows past its size, then settles) */
-  --animate-pop: pop 0.4s ease-out;
+  /* Display: wide mono legend type, 40px on phones up to 88px */
+  --text-display: clamp(2.5rem, 1.6rem + 3.2vw, 5.5rem);
+  --text-display--line-height: 0.95;
+  --text-display--letter-spacing: 0.01em;
 
-  @keyframes pop {
-    0% {
-      transform: scale(0);
-    }
-    60% {
-      transform: scale(1.25);
-    }
-    100% {
-      transform: scale(1);
-    }
-  }
-
-  /* Hero: each letter of the name rises out of a blur */
-  --animate-letter: letter 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
-
-  @keyframes letter {
-    from {
-      opacity: 0;
-      transform: translateY(0.35em);
-      filter: blur(10px);
-    }
-  }
-
-  /* Hero: the rest of the content slides up after the name */
-  --animate-fade-up: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-
-  @keyframes fade-up {
-    from {
-      opacity: 0;
-      transform: translateY(1rem);
-    }
-  }
-
-  /*
-   * Hero tagline: same motion as fade-up but WITHOUT opacity. It is the largest text on
-   * phones, and starting invisible would delay the "Largest Contentful Paint" metric.
-   */
-  --animate-rise: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-
-  @keyframes rise {
-    from {
-      transform: translateY(1rem);
-      filter: blur(6px);
-    }
-  }
-
-  /* Hero: the nebula glow slowly breathes */
-  --animate-nebula: nebula 14s ease-in-out infinite alternate;
-
-  @keyframes nebula {
-    to {
-      opacity: 0.6;
-      transform: translate(3rem, 2rem) scale(1.15);
-    }
-  }
-
-  /*
-   * Hero: rotate(145deg) points the streak down-left, then it travels along its own axis.
-   * Only the first ~10% of each cycle is visible, so stars fire rarely.
-   */
-  --animate-shooting-star: shooting-star 9s ease-in infinite;
-
-  @keyframes shooting-star {
-    0% {
-      opacity: 0;
-      transform: rotate(145deg) translateX(0);
-    }
-    2% {
-      opacity: 1;
-    }
-    9%,
-    100% {
-      opacity: 0;
-      transform: rotate(145deg) translateX(22rem);
-    }
-  }
+  /* Legends: the small uppercase labels printed on keys and panels */
+  --text-legend: 0.75rem;
+  --text-legend--line-height: 1.2;
+  --text-legend--letter-spacing: 0.12em;
 }
 
-/* ---------- Base ---------- */
+/* ---------- Base: the browser's own surfaces wear the system too ---------- */
 
 @layer base {
+  /* Nothing may widen the page sideways: on phones an element past the edge would stretch the
+     layout wider than the screen and shift everything off-centre. clip (not hidden) keeps the
+     page the scroll container, so sticky elements and scroll-driven animations still work. */
+  html,
+  body {
+    overflow-x: clip;
+  }
+
   html {
     scroll-behavior: smooth;
     color-scheme: light;
+    scrollbar-color: var(--border-strong) var(--surface-page);
   }
 
   html.dark {
@@ -157,113 +85,447 @@
   }
 
   body {
-    background-color: var(--background);
-    color: var(--foreground);
-    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-    transition: background-color 200ms ease, color 200ms ease;
+    background-color: var(--surface-page);
+    color: var(--text-primary);
+    font-family: var(--p-font-text);
+    caret-color: var(--action);
+    transition: background-color var(--p-duration-moderate) var(--p-easing-productive);
   }
 
   ::selection {
-    background-color: var(--accent);
-    color: var(--on-accent);
+    background-color: var(--action);
+    color: var(--c-key-legend);
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--focus);
     outline-offset: 3px;
-    border-radius: 4px;
   }
 
+  a {
+    text-underline-offset: 0.25em;
+    text-decoration-thickness: 1px;
+  }
+
+  /*
+   * Still the page when the OS asks for reduced motion, unless the visitor turned motion on
+   * with the Motion key (data-motion="on"); and always when they turned it off.
+   */
   @media (prefers-reduced-motion: reduce) {
-    html {
+    html:not([data-motion="on"]) {
       scroll-behavior: auto;
     }
 
-    *,
-    *::before,
-    *::after {
+    html:not([data-motion="on"]) *,
+    html:not([data-motion="on"]) *::before,
+    html:not([data-motion="on"]) *::after {
       animation-duration: 0.01ms !important;
-      animation-delay: 0ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
   }
-}
 
-/* ---------- Theme switch (View Transitions API) ----------
- * The browser snapshots the old and the new page and cross-fades them.
- */
+  html[data-motion="off"] {
+    scroll-behavior: auto;
+  }
 
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 0.45s;
-  animation-timing-function: ease-in-out;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none !important;
+  html[data-motion="off"] *,
+  html[data-motion="off"] *::before,
+  html[data-motion="off"] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
-/* ---------- Scroll-driven effects ----------
- * Animations tied to the scroll position instead of time (animation-timeline).
- * Zero JavaScript. Browsers without support, and "reduce motion" users,
- * simply see everything in place.
- */
+/* ---------- Materials ---------- */
 
-/* Hidden until the browser can drive it with the scroll (below) */
-.scroll-progress {
-  transform: scaleX(0);
+/* Anodized chassis plate: flat color with a machined top edge and a soft drop */
+@utility chassis {
+  background-color: var(--surface-chassis);
+  border-radius: var(--p-radius-chassis);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.06),
+    0 24px 48px -24px rgb(0 0 0 / 0.55);
 }
 
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    /* Blocks slide up and fade in as they enter the screen */
-    .reveal {
-      animation: reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 80%;
-    }
-
-    /* The experience line "draws" itself as you scroll past it */
-    .timeline-progress {
-      animation: grow-y linear both;
-      animation-timeline: view();
-      animation-range: entry 30% cover 55%;
-    }
-  }
-
-  /* Reading progress bar under the header (fills from 0 to 100% of the page) */
-  .scroll-progress {
-    animation: grow-x linear both;
-    animation-timeline: scroll(root);
-  }
+/* A recessed well cut into the chassis (holds the screen, the knob, readouts) */
+@utility well {
+  background-color: var(--surface-well);
+  box-shadow:
+    inset 0 2px 6px rgb(0 0 0 / 0.45),
+    inset 0 -1px 0 rgb(255 255 255 / 0.05);
 }
 
 /*
- * Slide only, no fade: text never passes through a half-transparent state,
- * so its color contrast is always the real one (accessibility audits).
+ * Keycap. The face sits on a darker "side" (the key's real wall), drawn as a shadow with
+ * offset and blur. Pressing removes most of the side: the key travels down 3px.
+ * Variants set --key-face / --key-side / --key-legend.
  */
-@keyframes reveal {
-  from {
-    transform: translateY(3rem) scale(0.97);
+@utility keycap {
+  --key-face: var(--c-key-face);
+  --key-side: var(--c-key-side);
+  --key-legend: var(--c-key-legend);
+  position: relative;
+  border-radius: var(--p-radius-key);
+  background-color: var(--key-face);
+  color: var(--key-legend);
+  box-shadow: var(
+    --key-shadow,
+    0 4px 0 0 var(--key-side),
+    0 7px 10px -2px rgb(0 0 0 / 0.45),
+    inset 0 1px 0 rgb(255 255 255 / 0.55)
+  );
+  transition:
+    translate var(--p-duration-instant) var(--p-easing-productive),
+    box-shadow var(--p-duration-instant) var(--p-easing-productive),
+    background-color var(--p-duration-fast) var(--p-easing-productive);
+
+  &:hover {
+    background-color: var(--key-face-hover, color-mix(in oklab, var(--key-face) 92%, white));
+  }
+
+  &:active,
+  &[data-pressed="true"] {
+    translate: 0 3px;
+    box-shadow: var(
+      --key-shadow-pressed,
+      0 1px 0 0 var(--key-side),
+      0 2px 4px -1px rgb(0 0 0 / 0.45),
+      inset 0 1px 0 rgb(255 255 255 / 0.4)
+    );
+  }
+
+  &:focus-visible {
+    outline-offset: 5px;
+  }
+
+  &[aria-disabled="true"] {
+    opacity: 0.45;
+    pointer-events: none;
   }
 }
 
-@keyframes grow-y {
-  from {
-    transform: scaleY(0);
+@utility keycap-alt {
+  --key-face: var(--c-key-face-alt);
+}
+
+@utility keycap-action {
+  --key-face: var(--c-key-action-face);
+  --key-side: var(--c-key-action-side);
+  --key-legend: var(--c-key-action-legend);
+}
+
+/*
+ * Glass keycap: a translucent cap floating over the screen, with a thin edge and a dark wall.
+ * Same travel as the bone key. The action variant stays solid safety orange.
+ */
+@utility keycap-glass {
+  --key-face: var(--glass-face);
+  --key-face-hover: color-mix(in oklab, var(--glass-face) 100%, var(--glass-legend) 10%);
+  --key-side: var(--glass-side);
+  --key-legend: var(--glass-legend);
+  --key-shadow: 0 3px 0 0 var(--glass-side), 0 8px 14px -4px rgb(0 0 0 / 0.5);
+  --key-shadow-pressed: 0 1px 0 0 var(--glass-side), 0 2px 4px -1px rgb(0 0 0 / 0.5);
+  border: 1px solid var(--glass-border);
+  /* A specific job, not decoration: keeps legends readable over the moving glyphs behind */
+  backdrop-filter: blur(6px);
+}
+
+/*
+ * Liquid glass (as in Apple's 2025 icon and UI material): a clear, strongly blurred pane whose
+ * edges catch the light. The rim is a gradient border (bright top-left, fading, a faint
+ * second highlight bottom-right) drawn on a masked ::before, plus inner specular lines.
+ * Used where the screen behind should stay visible: the projects panel and its step keys.
+ */
+@utility liquid-glass {
+  position: relative;
+  isolation: isolate;
+  background:
+    linear-gradient(135deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.02) 45%, rgb(255 255 255 / 0.05)),
+    rgb(12 14 17 / 0.3);
+  backdrop-filter: blur(22px) saturate(1.6);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.3),
+    inset 0 -1px 0 rgb(255 255 255 / 0.08),
+    inset 0 0 24px rgb(255 255 255 / 0.04),
+    0 24px 48px -20px rgb(0 0 0 / 0.65);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    padding: 1.25px;
+    border-radius: inherit;
+    background: linear-gradient(
+      140deg,
+      rgb(255 255 255 / 0.75),
+      rgb(255 255 255 / 0.18) 22%,
+      rgb(255 255 255 / 0.04) 50%,
+      rgb(255 255 255 / 0.16) 78%,
+      rgb(255 255 255 / 0.5)
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    pointer-events: none;
+  }
+
+  html:not(.dark) & {
+    background:
+      linear-gradient(135deg, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.25) 45%, rgb(255 255 255 / 0.4)),
+      rgb(245 242 235 / 0.35);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.9),
+      inset 0 -1px 0 rgb(255 255 255 / 0.4),
+      0 24px 48px -24px rgb(27 28 31 / 0.35);
   }
 }
 
-@keyframes grow-x {
+/* A content panel floating over the screen: nearly opaque, so text reads at full contrast */
+@utility panel-glass {
+  background-color: var(--surface-glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--p-radius-chassis);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 24px 48px -24px rgb(0 0 0 / 0.6);
+}
+
+/* Small status LED: color plus a text label next to it, never color alone */
+@utility led {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background-color: var(--status-on);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--status-on) 25%, transparent);
+}
+
+/* Readout figures line up like an instrument display */
+@utility figures {
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+
+/* ---------- Motion ---------- */
+
+/* The project screen re-renders: the new image is revealed top to bottom like a scan */
+@keyframes scan-in {
+  from {
+    clip-path: inset(0 0 100% 0);
+    filter: brightness(1.8) contrast(0.8);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    filter: none;
+  }
+}
+
+@utility animate-scan-in {
+  animation: scan-in var(--p-duration-expressive) var(--p-easing-expressive) both;
+}
+
+/* Disclosure panels (the hire key) unfold downward */
+@keyframes unfold {
+  from {
+    opacity: 0;
+    translate: 0 -0.5rem;
+  }
+}
+
+/* The simple version: blocks rise in one after another (--at), like paco.me; off with motion */
+@keyframes simple-rise {
+  from {
+    opacity: 0;
+    translate: 0 0.5rem;
+  }
+}
+
+.simple-in {
+  animation: simple-rise calc(var(--motion) * 600ms) var(--p-easing-settle) both;
+  animation-delay: calc(var(--at, 0ms) * var(--motion));
+}
+
+@utility animate-unfold {
+  animation: unfold var(--p-duration-moderate) var(--p-easing-settle) both;
+}
+
+/* ---------- Scroll choreography ----------
+ * Scroll-driven animations (animation-timeline): the scroll position plays them, no JavaScript.
+ * The top plate recedes as you leave it and each panel title is silkscreened left to right.
+ * (Panels themselves are built out of pixels the first time they scroll in: PixelReveal.)
+ *
+ * --motion is 1 when animation is allowed (OS setting, or the Motion key) and 0 otherwise.
+ * Every distance below is multiplied by it, so with motion off the same rules hold still.
+ * Browsers without scroll timelines simply show everything in place.
+ */
+:root {
+  --motion: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="off"]) {
+    --motion: 1;
+  }
+}
+
+html[data-motion="on"] {
+  --motion: 1;
+}
+
+@keyframes silkscreen {
+  from {
+    clip-path: inset(0 calc(var(--motion) * 100%) 0 0);
+  }
+}
+
+@keyframes plate-recede {
+  to {
+    transform: perspective(1400px) translateY(calc(var(--motion) * 3rem))
+      rotateX(calc(var(--motion) * -6deg)) scale(calc(1 - var(--motion) * 0.07));
+    filter: brightness(calc(1 - var(--motion) * 0.4));
+  }
+}
+
+/* ---------- Typing (components/instrument/Typed.tsx) ----------
+ * Each character stays hidden until its moment (--at), then appears; while it is the newest
+ * character, a caret bar sits right after it. Delays are multiplied by --motion, so with
+ * motion off everything is there at once. Hidden characters keep their space, so the layout
+ * never jumps while typing.
+ */
+/* Hidden to visible: visibility switches as soon as the animation starts moving, so the
+   character never depends on the (floating-point) exact end time to show up */
+@keyframes type-in {
+  from {
+    visibility: hidden;
+  }
+  to {
+    visibility: visible;
+  }
+}
+
+@keyframes caret-pass {
+  from,
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.type-char {
+  position: relative;
+  animation: type-in 10ms linear both;
+  animation-delay: calc(var(--at) * var(--motion));
+}
+
+/* The caret riding along: visible only during this character's turn */
+.type-char::after {
+  content: "";
+  position: absolute;
+  top: 0.08em;
+  bottom: 0.08em;
+  left: 100%;
+  width: 0.09em;
+  min-width: 2px;
+  margin-left: 0.04em;
+  background: var(--action);
+  opacity: 0;
+  animation: caret-pass var(--step) steps(1) both;
+  animation-delay: calc(var(--at) * var(--motion));
+  animation-fill-mode: none;
+}
+
+/* The resting caret at the end of a line: appears when typing is done, then blinks */
+.type-caret {
+  display: inline-block;
+  width: 0.09em;
+  min-width: 2px;
+  height: 0.8em;
+  margin-left: 0.06em;
+  vertical-align: -0.04em;
+  background: var(--action);
+  animation:
+    type-in 10ms linear both,
+    caret-blink 1.05s steps(1) infinite;
+  animation-delay: calc(var(--at) * var(--motion)), calc(var(--at) * var(--motion));
+}
+
+/* The About photo: color slides in over the black-and-white copy, with a thin light edge */
+@keyframes color-reveal {
+  from {
+    clip-path: inset(0 calc(var(--motion) * 100%) 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes color-reveal-edge {
+  from {
+    left: 0%;
+    opacity: var(--motion);
+  }
+  92% {
+    opacity: var(--motion);
+  }
+  to {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes progress-fill {
   from {
     transform: scaleX(0);
   }
-  to {
-    transform: scaleX(1);
+}
+
+@supports (animation-timeline: view()) {
+  /* The About photo: colored in as it scrolls into view (its frames clip with overflow: clip, not
+     hidden, because a hidden box is a scroll container and would freeze view()) */
+  .color-reveal {
+    animation: color-reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 50% cover 55%;
+  }
+
+  .color-reveal-edge {
+    animation: color-reveal-edge linear both;
+    animation-timeline: view();
+    animation-range: entry 50% cover 55%;
+  }
+
+  /* A plate's title: printed left to right once the plate is in */
+  .silkscreen {
+    animation: silkscreen linear both;
+    animation-timeline: view();
+    animation-range: entry 40% cover 30%;
+  }
+
+  /* The top plate: recedes onto the desk while you scroll away from it (wide screens only: on a
+     phone the hero is taller than the screen, and shrinking it would open a gap below) */
+  @media (min-width: 64rem) {
+    .plate-recede {
+      transform-origin: 50% 0%;
+      animation: plate-recede linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+  }
+
+  /* Reading progress in the sticky bar */
+  .scroll-progress {
+    transform-origin: 0 50%;
+    animation: progress-fill linear both;
+    animation-timeline: scroll(root);
   }
 }

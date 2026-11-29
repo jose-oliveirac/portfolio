@@ -1,7 +1,6 @@
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { createRandom, round } from "@/lib/random";
 import pt from "@/messages/pt.json";
 import en from "@/messages/en.json";
 
@@ -12,17 +11,23 @@ export const contentType = "image/png";
 
 const dictionaries = { pt, en };
 
-// Same font as the site (Geist), read once when the module loads
+// Same palette as the site's dark theme (globals.css)
+const colors = {
+  background: "#16181b",
+  line: "#2c3136",
+  foreground: "#e6e2d9",
+  muted: "#aab0b7",
+  accent: "#ff6a00",
+};
+
+// Geist, read once when the module loads
 const geistRegular = readFile(join(process.cwd(), "assets/fonts/Geist-Regular.ttf"));
 const geistBold = readFile(join(process.cwd(), "assets/fonts/Geist-Bold.ttf"));
 
-const random = createRandom(1921);
-const stars = Array.from({ length: 70 }, () => ({
-  x: round(random() * 1200),
-  y: round(random() * 630),
-  size: round(1 + random() ** 3 * 3),
-  opacity: round(0.25 + random() * 0.6),
-}));
+// The hero's grid: a line every 64px in both directions
+const gridSize = 64;
+const columns = Array.from({ length: Math.ceil(size.width / gridSize) }, (_, index) => index * gridSize);
+const rows = Array.from({ length: Math.ceil(size.height / gridSize) }, (_, index) => index * gridSize);
 
 export default async function Image({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -41,36 +46,34 @@ export default async function Image({ params }: { params: Promise<{ locale: stri
           alignItems: "center",
           padding: "0 90px",
           gap: 70,
-          background: "linear-gradient(135deg, #102463 0%, #040c27 60%)",
-          color: "#eef3ff",
+          background: colors.background,
+          color: colors.foreground,
           fontFamily: "Geist",
           position: "relative",
         }}
       >
-        {stars.map((star, index) => (
+        {columns.map((left) => (
           <div
-            key={index}
-            style={{
-              position: "absolute",
-              left: star.x,
-              top: star.y,
-              width: star.size,
-              height: star.size,
-              borderRadius: 9999,
-              background: "white",
-              opacity: star.opacity,
-            }}
+            key={`c${left}`}
+            style={{ position: "absolute", left, top: 0, width: 1, height: "100%", background: colors.line, opacity: 0.5 }}
+          />
+        ))}
+        {rows.map((top) => (
+          <div
+            key={`r${top}`}
+            style={{ position: "absolute", top, left: 0, height: 1, width: "100%", background: colors.line, opacity: 0.5 }}
           />
         ))}
 
         <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
-          <div style={{ fontSize: 26, letterSpacing: 6, color: "#8db0ff", textTransform: "uppercase" }}>
-            {dict.hero.role.replace(".", "")}
+          <div style={{ fontSize: 24, letterSpacing: 5, color: colors.accent, textTransform: "uppercase" }}>
+            {`[ ${dict.hero.role.replace(".", "")} ]`}
           </div>
-          <div style={{ fontSize: 92, fontWeight: 700, letterSpacing: -3, lineHeight: 1, marginTop: 22 }}>
+          <div style={{ display: "flex", fontSize: 96, fontWeight: 700, letterSpacing: -4, lineHeight: 1, marginTop: 24 }}>
             José Henrique
+            <span style={{ color: colors.accent }}>.</span>
           </div>
-          <div style={{ fontSize: 30, lineHeight: 1.4, color: "#a3b4d6", marginTop: 30, maxWidth: 640 }}>
+          <div style={{ fontSize: 30, lineHeight: 1.4, color: colors.muted, marginTop: 30, maxWidth: 640 }}>
             {dict.hero.tagline}
           </div>
         </div>
@@ -81,7 +84,7 @@ export default async function Image({ params }: { params: Promise<{ locale: stri
           alt=""
           width={300}
           height={300}
-          style={{ borderRadius: 40, border: "3px solid #172c62", objectFit: "cover" }}
+          style={{ border: `3px solid ${colors.accent}`, objectFit: "cover" }}
         />
       </div>
     ),

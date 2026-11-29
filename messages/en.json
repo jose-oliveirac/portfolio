@@ -1,28 +1,50 @@
 {
-  "hero": {
-    "role": "Front-end Developer.",
-    "tagline": "I turn Figma prototypes into faithful, fast and responsive web interfaces with React, Next.js and TypeScript.",
-    "ctaProjects": "View projects",
-    "ctaResume": "Download résumé"
-  },
   "metadata": {
     "title": "José Henrique | Front-end Developer",
     "description": "Portfolio of José Henrique, a front-end developer specializing in React, Next.js and TypeScript."
   },
   "nav": {
-    "menu": "Open menu",
+    "label": "Page sections",
+    "home": "Home: José Henrique",
     "about": "About",
     "experience": "Experience",
     "projects": "Projects",
+    "recommendations": "Recommendation",
     "contact": "Contact",
-    "theme": "Toggle theme",
+    "resume": "Résumé",
+    "theme": "Toggle light and dark theme",
+    "themeLegend": "Theme",
+    "motion": "Turn animations on or off",
+    "motionLegend": "Motion",
+    "language": "View in Portuguese",
     "skip": "Skip to content"
   },
+  "hero": {
+    "unit": "JH-01",
+    "role": "Front-end developer",
+    "tagline": "I turn Figma prototypes into faithful, fast and accessible web interfaces with React, Next.js and TypeScript.",
+    "mark": "JH mark",
+    "knob": "Screen selector",
+    "knobHintTouch": "Turn it, tap it or swipe the 3D sideways",
+    "knobHint": "Turn, click, scroll the wheel or press ← → on your keyboard",
+    "previous": "Previous",
+    "next": "Next",
+    "hire": "Hire",
+    "hireResume": "Download résumé",
+    "hireProject": "Start a project"
+  },
   "about": {
-    "title": "About me",
+    "title": "About",
+    "unit": "Unit",
+    "location": "Location",
+    "locationValue": "Anápolis · GO · Brazil",
+    "study": "Studies",
+    "studyValue": "Software Engineering · UniEvangélica",
+    "focus": "Focus",
+    "focusValue": "Front-end · Accessibility · Security",
     "paragraphs": [
       "I am a front-end developer and a Software Engineering student at UniEvangélica, in Anápolis, Brazil. My focus is the bridge between design and code: taking a prototype and shipping an interface that works on any screen, loads fast and can be used by everyone, including people who navigate with a keyboard or a screen reader.",
-      "Beyond the front-end, I have been studying cybersecurity and Docker, and I have already containerized the front-end of a real project. Away from the code, I am a lifelong Cruzeiro fan: that passion became the landing page you will find among my projects."
+      "Beyond the front-end, I have been studying cybersecurity and Docker. Away from the code, I am a lifelong Cruzeiro fan: that passion became the landing page you will find among my projects."
     ],
     "stackTitle": "Tech stack"
   },
@@ -32,19 +54,63 @@
   },
   "projects": {
     "title": "Projects",
-    "featured": "Featured",
+    "select": "Choose a project",
     "code": "Code",
     "live": "Live",
-    "inProgress": "In progress"
+    "inProgress": "In progress",
+    "stack": "Stack",
+    "noImage": "No screenshot yet"
+  },
+  "recommendations": {
+    "title": "Recommendation",
+    "source": "LinkedIn recommendation",
+    "seeOnLinkedIn": "See on LinkedIn",
+    "translated": "Translated from Portuguese"
   },
   "contact": {
     "title": "Contact",
-    "text": "Have a project or an idea in mind? Let’s talk.",
+    "hiringTitle": "For roles",
+    "hiringText": "Recruiters and tech leads: the résumé puts education, experience and projects on one page.",
+    "resume": "Download résumé (PDF)",
+    "linkedin": "Talk on LinkedIn",
+    "projectTitle": "For projects",
+    "projectText": "Need a website or an interface? Tell me about your project by email.",
+    "email": "Send an email",
     "copy": "Copy email",
-    "copied": "Copied!"
+    "copied": "Email copied",
+    "copyFailed": "Couldn’t copy. Select the address above."
+  },
+  "simple": {
+    "title": "simple version",
+    "key": "Simple version",
+    "keyLabel": "Open the simple, text-only version of the portfolio",
+    "full": "Full version",
+    "otherLanguage": "Português"
   },
   "footer": {
     "rights": "All rights reserved.",
-    "backToTop": "Back to top"
+    "backToTop": "Back to top",
+    "designSystem": "Design system"
+  },
+  "designSystem": {
+    "title": "JH-01 design system",
+    "intro": "The tokens, materials and components behind this portfolio. Everything starts from one token file in the W3C format (DTCG 2025.10), in three tiers: primitive, semantic and component.",
+    "back": "Back to the portfolio",
+    "tokens": "Tokens",
+    "tiers": "Tiers",
+    "tierPrimitive": "Primitive: raw values (a color, a size).",
+    "tierSemantic": "Semantic: the intent, swapped per theme (primary text, surface).",
+    "tierComponent": "Component: where intent meets a part (key face, screen glass).",
+    "color": "Color",
+    "type": "Typography",
+    "space": "Spacing",
+    "motion": "Motion",
+    "components": "Components",
+    "keyStates": "Keys and states",
+    "rest": "Rest",
+    "pressed": "Pressed",
+    "disabled": "Disabled",
+    "readouts": "Readouts",
+    "pangram": "Faithful, fast and accessible interfaces."
   }
 }

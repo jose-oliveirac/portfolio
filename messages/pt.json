@@ -1,28 +1,50 @@
 {
-  "hero": {
-    "role": "Desenvolvedor Front-end.",
-    "tagline": "Transformo protótipos do Figma em interfaces web fiéis, rápidas e responsivas, com React, Next.js e TypeScript.",
-    "ctaProjects": "Ver projetos",
-    "ctaResume": "Baixar currículo"
-  },
   "metadata": {
     "title": "José Henrique | Desenvolvedor Front-end",
     "description": "Portfólio de José Henrique, desenvolvedor front-end especializado em React, Next.js e TypeScript."
   },
   "nav": {
-    "menu": "Abrir menu",
+    "label": "Seções da página",
+    "home": "Início: José Henrique",
     "about": "Sobre",
     "experience": "Experiência",
     "projects": "Projetos",
+    "recommendations": "Recomendação",
     "contact": "Contato",
-    "theme": "Alternar tema",
+    "resume": "Currículo",
+    "theme": "Alternar tema claro e escuro",
+    "themeLegend": "Tema",
+    "motion": "Ligar ou desligar as animações",
+    "motionLegend": "Movimento",
+    "language": "Ver em inglês",
     "skip": "Pular para o conteúdo"
   },
+  "hero": {
+    "unit": "JH-01",
+    "role": "Desenvolvedor front-end",
+    "tagline": "Transformo protótipos do Figma em interfaces web fiéis, rápidas e acessíveis, com React, Next.js e TypeScript.",
+    "mark": "Marca JH",
+    "knob": "Seletor da tela",
+    "knobHint": "Gire, clique, use a roda do mouse ou ← → no teclado",
+    "knobHintTouch": "Gire, toque ou deslize o 3D para os lados",
+    "previous": "Anterior",
+    "next": "Próximo",
+    "hire": "Contratar",
+    "hireResume": "Baixar currículo",
+    "hireProject": "Iniciar um projeto"
+  },
   "about": {
-    "title": "Sobre mim",
+    "title": "Sobre",
+    "unit": "Unidade",
+    "location": "Local",
+    "locationValue": "Anápolis · GO · Brasil",
+    "study": "Formação",
+    "studyValue": "Eng. de Software · UniEvangélica",
+    "focus": "Foco",
+    "focusValue": "Front-end · Acessibilidade · Segurança",
     "paragraphs": [
       "Sou desenvolvedor front-end e estudo Engenharia de Software na UniEvangélica, em Anápolis (GO). Meu foco é a ponte entre design e código: pegar um protótipo e entregar uma interface que funcione em qualquer tela, carregue rápido e possa ser usada por todo mundo, inclusive por quem navega pelo teclado ou por leitor de tela.",
-      "Além do front-end, venho estudando cibersegurança e Docker, e já dockerizei o front de um projeto real. Fora do código, sou cruzeirense de coração: foi essa paixão que virou a landing page que está entre os meus projetos."
+      "Além do front-end, venho estudando cibersegurança e Docker. Fora do código, sou cruzeirense de coração: foi essa paixão que virou a landing page que está entre os meus projetos."
     ],
     "stackTitle": "Tecnologias"
   },
@@ -32,19 +54,63 @@
   },
   "projects": {
     "title": "Projetos",
-    "featured": "Destaque",
+    "select": "Escolha um projeto",
     "code": "Código",
     "live": "Ao vivo",
-    "inProgress": "Em andamento"
+    "inProgress": "Em andamento",
+    "stack": "Stack",
+    "noImage": "Sem captura de tela ainda"
+  },
+  "recommendations": {
+    "title": "Recomendação",
+    "source": "Recomendação no LinkedIn",
+    "seeOnLinkedIn": "Ver no LinkedIn",
+    "translated": ""
   },
   "contact": {
     "title": "Contato",
-    "text": "Tem um projeto ou uma ideia em mente? Vamos conversar.",
+    "hiringTitle": "Para vagas",
+    "hiringText": "Recrutadores e tech leads: o currículo reúne formação, experiência e projetos em uma página.",
+    "resume": "Baixar currículo (PDF)",
+    "linkedin": "Conversar no LinkedIn",
+    "projectTitle": "Para projetos",
+    "projectText": "Precisa de um site ou de uma interface? Me conte sobre o projeto por e-mail.",
+    "email": "Enviar e-mail",
     "copy": "Copiar e-mail",
-    "copied": "Copiado!"
+    "copied": "E-mail copiado",
+    "copyFailed": "Não deu para copiar. Selecione o endereço acima."
+  },
+  "simple": {
+    "title": "versão simples",
+    "key": "Versão simples",
+    "keyLabel": "Abrir a versão simples do portfólio, só com texto",
+    "full": "Versão completa",
+    "otherLanguage": "English"
   },
   "footer": {
     "rights": "Todos os direitos reservados.",
-    "backToTop": "Voltar ao topo"
+    "backToTop": "Voltar ao topo",
+    "designSystem": "Design system"
+  },
+  "designSystem": {
+    "title": "Design system JH-01",
+    "intro": "Os tokens, materiais e componentes deste portfólio. Tudo nasce de um arquivo de tokens no formato W3C (DTCG 2025.10), em três camadas: primitivos, semânticos e de componente.",
+    "back": "Voltar ao portfólio",
+    "tokens": "Tokens",
+    "tiers": "Camadas",
+    "tierPrimitive": "Primitivos: valores puros (uma cor, um tamanho).",
+    "tierSemantic": "Semânticos: a intenção, trocada por tema (texto principal, superfície).",
+    "tierComponent": "Componente: onde a intenção encontra uma peça (face da tecla, vidro da tela).",
+    "color": "Cor",
+    "type": "Tipografia",
+    "space": "Espaçamento",
+    "motion": "Movimento",
+    "components": "Componentes",
+    "keyStates": "Teclas e estados",
+    "rest": "Repouso",
+    "pressed": "Pressionada",
+    "disabled": "Desabilitada",
+    "readouts": "Leituras",
+    "pangram": "Interfaces fiéis, rápidas e acessíveis."
   }
 }

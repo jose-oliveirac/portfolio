@@ -4,6 +4,7 @@ import tera from "@/public/projects/tera.jpg";
 import hidrolink from "@/public/projects/hidrolink.jpg";
 import verum from "@/public/projects/verum.jpg";
 import alecrimVet from "@/public/projects/alecrim-vet.jpg";
+import netflixClone from "@/public/projects/netflix-clone.jpg";
 import type { Localized } from "./experience";
 
 export type Project = {
@@ -39,10 +40,10 @@ export const projects: Project[] = [
   {
     title: "TERA",
     description: {
-      pt: "Site institucional de uma consultoria de gestão. Fui responsável por todo o front-end, da arquitetura dos componentes à reprodução fiel do protótipo do Figma, trabalhando em dupla com um desenvolvedor back-end. Também dockerizei a aplicação.",
-      en: "Corporate website for a management consultancy. I owned the entire front-end, from the component architecture to a faithful build of the Figma prototype, working alongside a back-end developer. I also containerized the app with Docker.",
+      pt: "Site institucional de uma consultoria de gestão. Fui responsável por todo o front-end, da arquitetura dos componentes à reprodução fiel do protótipo do Figma, trabalhando em dupla com um desenvolvedor back-end. Escrevi testes com Vitest e Jest e também dockerizei a aplicação.",
+      en: "Corporate website for a management consultancy. I owned the entire front-end, from the component architecture to a faithful build of the Figma prototype, working alongside a back-end developer. I wrote tests with Vitest and Jest and also containerized the app with Docker.",
     },
-    stack: ["React", "TypeScript", "Vite", "React Router", "Docker"],
+    stack: ["React", "TypeScript", "Vite", "React Router", "Vitest", "Jest", "Docker"],
     repo: "https://github.com/jose-oliveirac/TERA-Front",
     image: tera,
     featured: true,
@@ -92,6 +93,7 @@ export const projects: Project[] = [
       en: "A Netflix clone with Firebase authentication and database, a catalog from the TMDB API and subscriptions through Stripe Checkout.",
     },
     stack: ["React", "Redux", "Firebase", "Stripe"],
+    image: netflixClone,
     inProgress: true,
   },
 ];

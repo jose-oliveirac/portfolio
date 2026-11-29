@@ -1,79 +1,139 @@
-import { ButtonLink } from "@/components/ui/Button";
-import { Container } from "@/components/ui/Container";
-import { SocialIcon } from "@/components/ui/SocialIcon";
+import { locale as currentLocale } from "next/root-params";
+import { HireKey } from "@/components/instrument/HireKey";
+import { Caret, Typed, typedEnd } from "@/components/instrument/Typed";
+import { KeyLink } from "@/components/instrument/Key";
+import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
+import { SceneKnob, SceneTitle } from "@/components/scene/SceneControls";
+import { MotionToggle } from "@/components/ui/MotionToggle";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { socials } from "@/data/socials";
 import { getDictionary } from "@/lib/dictionaries";
-import { HeroSky } from "./HeroSky";
+import { email, resumeHref } from "@/lib/site";
 
-const name = "José Henrique";
-
-// Each letter starts 45ms after the previous one; the rest of the hero waits for the name
-const letterDelay = 35;
-const afterName = name.length * letterDelay + 50;
-
+/**
+ * The first viewport has no frame: the page itself is the screen (SceneProvider draws it
+ * behind everything). On top: the status line, the name, and the glass control column with
+ * the section keys, the knob and the orange key.
+ */
 export async function Hero() {
   const dict = await getDictionary();
+  const locale = await currentLocale();
+
+  // The typing script, in ms after load: command, a beat, the name line by line, then the role
+  const commandStart = 350;
+  const commandSpeed = 75;
+  const nameSpeed = 95;
+  const first = typedEnd("whoami", commandStart, commandSpeed) + 380;
+  const last = typedEnd("José", first, nameSpeed) + 160;
+  const timing = {
+    command: commandStart,
+    commandSpeed,
+    nameSpeed,
+    first,
+    last,
+    nameDone: typedEnd("Henrique", last, nameSpeed),
+    roleSpeed: 28,
+  };
+  const github = socials.find((social) => social.label === "GitHub");
+
+  const sections = [
+    { href: "#about", label: dict.nav.about, glyph: "circle" },
+    { href: "#experience", label: dict.nav.experience, glyph: "square" },
+    { href: "#projects", label: dict.nav.projects, glyph: "triangle" },
+    { href: "#recommendations", label: dict.nav.recommendations, glyph: "diamond" },
+    { href: "#contact", label: dict.nav.contact, glyph: "arrow-up-right" },
+  ] as const;
 
   return (
-    <section id="top" className="relative isolate overflow-hidden border-b border-line">
-      <HeroSky />
-
-      <Container className="py-28 sm:py-40">
-        {/* Screen readers get the whole name once; the animated letters are hidden from them */}
-        <h1 aria-label={name} className="text-display font-semibold text-foreground">
-          {Array.from(name).map((letter, index) => (
-            <span
-              key={index}
-              aria-hidden
-              className="inline-block animate-letter whitespace-pre"
-              style={{ animationDelay: `${index * letterDelay}ms` }}
-            >
-              {letter}
-            </span>
-          ))}
-        </h1>
-
-        <p
-          className="mt-8 max-w-xl animate-rise text-lg leading-relaxed text-muted sm:text-xl"
-          style={{ animationDelay: `${afterName}ms` }}
-        >
-          <span className="text-foreground">{dict.hero.role}</span>{" "}
-          {dict.hero.tagline}
-        </p>
-
-        <div
-          className="mt-10 flex animate-fade-up flex-wrap gap-3"
-          style={{ animationDelay: `${afterName + 150}ms` }}
-        >
-          <ButtonLink href="#projects">{dict.hero.ctaProjects}</ButtonLink>
-          <ButtonLink
-            href="/curriculo-jose-henrique-castro.pdf"
-            download
-            variant="secondary"
-          >
-            {dict.hero.ctaResume}
-          </ButtonLink>
+    <section id="top" aria-labelledby="hero-name" className="plate-recede relative">
+      <div className="mx-auto grid min-h-svh max-w-[90rem] grid-cols-[minmax(0,1fr)] gap-8 px-4 pt-20 pb-10 sm:px-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-center lg:gap-12 lg:px-8 lg:pt-20">
+        {/* The name: discreet, at the far left, so the 3D in the middle is the focus */}
+        <div className="flex min-h-[calc(100svh-7rem)] min-w-0 flex-col justify-end gap-10 lg:-ml-16 lg:min-h-0 lg:justify-center xl:-ml-28">
+          <div className="[text-shadow:0_0_18px_var(--screen-bg),0_0_3px_var(--screen-bg)]">
+            <SceneTitle>
+              {/* Typed in like a terminal session: the command, the name it prints, then the role */}
+              <p aria-hidden className="mb-4 font-legend text-sm text-fg-2">
+                <span className="text-action-text">~/portfolio</span> <span className="text-fg-3">$</span>{" "}
+                <Typed text="whoami" start={timing.command} speed={timing.commandSpeed} />
+              </p>
+              <h1
+                id="hero-name"
+                aria-label="José Henrique"
+                className="font-legend text-[clamp(2.6rem,1.6rem+3.1vw,4.75rem)] leading-[0.95] font-medium tracking-[0.01em] text-fg uppercase"
+              >
+                <span className="block">
+                  <Typed text="José" start={timing.first} speed={timing.nameSpeed} />
+                </span>
+                <span className="block">
+                  <Typed text="Henrique" start={timing.last} speed={timing.nameSpeed} />
+                  <Caret at={timing.nameDone} />
+                </span>
+              </h1>
+              <p className="mt-3 font-legend text-legend uppercase text-fg-2">
+                <span className="sr-only">{dict.hero.role}</span>
+                <Typed text={dict.hero.role} start={timing.nameDone + 120} speed={timing.roleSpeed} />
+              </p>
+              <p className="mt-5 max-w-[44ch] text-base leading-relaxed text-fg-2 sm:text-lg">{dict.hero.tagline}</p>
+            </SceneTitle>
+          </div>
         </div>
 
-        <ul
-          className="mt-8 flex animate-fade-up items-center gap-1"
-          style={{ animationDelay: `${afterName + 300}ms` }}
-        >
-          {socials.map((social) => (
-            <li key={social.label}>
-              <a
-                href={social.href}
+        {/* Glass control column, pushed toward the right edge so the 3D owns the middle */}
+        <div className="flex flex-col gap-4 lg:translate-x-16 xl:translate-x-28">
+          {/* Last on every screen: the dial and its screen come first, the call to action closes */}
+          <div className="order-last">
+            <HireKey
+              labels={{ hire: dict.hero.hire, resume: dict.hero.hireResume, project: dict.hero.hireProject }}
+              resumeHref={resumeHref}
+              email={email}
+            />
+          </div>
+          <SceneKnob
+            label={dict.hero.knob}
+            hint={dict.hero.knobHint}
+            touchHint={dict.hero.knobHintTouch}
+            previous={dict.hero.previous}
+            next={dict.hero.next}
+          />
+          <nav aria-label={dict.nav.label} className="hidden md:block">
+            <ul className="grid grid-cols-2 gap-3">
+              {sections.map((section) => (
+                <li key={section.href}>
+                  <KeyLink href={section.href} legend={section.label} glyph={section.glyph} variant="glass" className="w-full" />
+                </li>
+              ))}
+              <li>
+                <KeyLink href={resumeHref} download legend={dict.nav.resume} glyph="arrow-down" variant="glass" className="w-full" />
+              </li>
+            </ul>
+          </nav>
+          <div className="grid grid-cols-2 gap-3">
+            <LanguageSwitcher label={dict.nav.language} className="w-full" />
+            <ThemeToggle label={dict.nav.theme} legend={dict.nav.themeLegend} className="w-full" />
+            <MotionToggle label={dict.nav.motion} legend={dict.nav.motionLegend} className="w-full" />
+            {github && (
+              <KeyLink
+                href={github.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={social.label}
-                className="inline-flex size-10 items-center justify-center rounded-lg text-muted transition-colors hover:bg-surface hover:text-accent"
-              >
-                <SocialIcon name={social.label} className="size-5" />
-              </a>
-            </li>
-          ))}
-        </ul>
-      </Container>
+                legend="GitHub"
+                glyph="arrow-up-right"
+                variant="glass"
+                className="w-full"
+              />
+            )}
+            {/* The same portfolio as plain text, for anyone who just wants the facts */}
+            <KeyLink
+              href={`/${locale}/simple`}
+              aria-label={dict.simple.keyLabel}
+              legend={dict.simple.key}
+              glyph="square"
+              variant="glass"
+              className="col-span-2 w-full"
+            />
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

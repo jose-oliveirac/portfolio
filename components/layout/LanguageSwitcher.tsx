@@ -1,17 +1,28 @@
-import Link from "next/link";
 import { locale } from "next/root-params";
+import { KeyLink } from "@/components/instrument/Key";
 
-/** Links to the same page in the other language: on /pt it shows "EN", on /en it shows "PT". */
-export async function LanguageSwitcher() {
+type LanguageSwitcherProps = {
+  /** Accessible name, e.g. "View in English" */
+  label: string;
+  /** Path after the locale, to stay on the same page (e.g. "/design-system") */
+  path?: string;
+  className?: string;
+};
+
+/** A key that opens the same page in the other language: on /pt it reads "EN", on /en "PT". */
+export async function LanguageSwitcher({ label, path = "", className }: LanguageSwitcherProps) {
   const current = await locale();
-  const other = current === 'pt' ? 'en' : 'pt';
+  const other = current === "pt" ? "en" : "pt";
 
   return (
-    <Link
-      href={`/${other}`} 
-      className="inline-flex h-10 items-center justify-center rounded-lg border border-line px-3 font-mono text-sm uppercase text-muted transition-colors hover:border-accent hover:text-accent"
-    >
-      {other}
-    </Link>
+    <KeyLink
+      href={`/${other}${path}`}
+      hrefLang={other === "pt" ? "pt-BR" : "en"}
+      aria-label={label}
+      legend={other}
+      glyph="globe"
+      variant="glass"
+      className={className}
+    />
   );
 }

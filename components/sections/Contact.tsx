@@ -1,51 +1,55 @@
+import { KeyLink } from "@/components/instrument/Key";
+import { Panel } from "@/components/instrument/Panel";
 import { CopyEmailButton } from "@/components/ui/CopyEmailButton";
-import { Section } from "@/components/ui/Section";
-import { SocialIcon } from "@/components/ui/SocialIcon";
 import { socials } from "@/data/socials";
 import { getDictionary } from "@/lib/dictionaries";
+import { email, resumeHref } from "@/lib/site";
 
-const email = "jhenriquedevelop@gmail.com";
-
-/** Short invitation, the email (with a copy button) and the social links. */
+/** Two doors, one per audience: roles (résumé, LinkedIn) and projects (email). */
 export async function Contact() {
   const dict = await getDictionary();
+  const linkedin = socials.find((social) => social.label === "LinkedIn");
 
   return (
-    <Section id="contact" title={dict.contact.title}>
-      <div className="reveal rounded-2xl border border-line bg-surface p-6 sm:p-10">
-        <p className="max-w-prose text-lg leading-relaxed text-muted">{dict.contact.text}</p>
+    <Panel id="contact" title={dict.contact.title} code="JH-01 / I-O">
+      <div className="grid gap-6 lg:grid-cols-2">
+        <div className="well rounded-screen p-5 sm:p-8">
+          <h3 className="text-2xl font-semibold tracking-tight text-fg">{dict.contact.hiringTitle}</h3>
+          <p className="mt-3 max-w-[48ch] leading-relaxed text-fg-2">{dict.contact.hiringText}</p>
+          <div className="mt-8 grid gap-3 sm:grid-cols-2">
+            <KeyLink href={resumeHref} download legend={dict.contact.resume} glyph="arrow-down" variant="action" />
+            {linkedin && (
+              <KeyLink
+                href={linkedin.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                legend={dict.contact.linkedin}
+                glyph="arrow-up-right"
+              />
+            )}
+          </div>
+        </div>
 
-        <a
-          href={`mailto:${email}`}
-          className="mt-6 inline-block break-all text-xl font-semibold text-foreground underline-offset-4 transition-colors hover:text-accent hover:underline sm:text-2xl"
-        >
-          {email}
-        </a>
-
-        <div className="mt-8 flex flex-wrap items-center gap-4">
-          <CopyEmailButton
-            email={email}
-            label={dict.contact.copy}
-            copiedLabel={dict.contact.copied}
-          />
-
-          <ul className="flex items-center gap-1">
-            {socials.map((social) => (
-              <li key={social.label}>
-                <a
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.label}
-                  className="inline-flex size-11 items-center justify-center rounded-lg text-muted transition-colors hover:bg-background hover:text-accent"
-                >
-                  <SocialIcon name={social.label} className="size-5" />
-                </a>
-              </li>
-            ))}
-          </ul>
+        <div className="well rounded-screen p-5 sm:p-8">
+          <h3 className="text-2xl font-semibold tracking-tight text-fg">{dict.contact.projectTitle}</h3>
+          <p className="mt-3 max-w-[48ch] leading-relaxed text-fg-2">{dict.contact.projectText}</p>
+          <a
+            href={`mailto:${email}`}
+            className="figures mt-6 inline-block font-legend text-base break-all text-fg underline decoration-line-strong hover:decoration-action sm:text-lg"
+          >
+            {email}
+          </a>
+          <div className="mt-6 grid items-start gap-3 sm:grid-cols-2">
+            <KeyLink href={`mailto:${email}`} legend={dict.contact.email} glyph="arrow-up-right" />
+            <CopyEmailButton
+              email={email}
+              label={dict.contact.copy}
+              copiedLabel={dict.contact.copied}
+              failedLabel={dict.contact.copyFailed}
+            />
+          </div>
         </div>
       </div>
-    </Section>
+    </Panel>
   );
 }
