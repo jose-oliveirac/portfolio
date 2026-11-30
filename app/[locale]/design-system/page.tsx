@@ -5,7 +5,6 @@ import tokens from "@/design-system/tokens.json";
 import { KeyButton, KeyLink } from "@/components/instrument/Key";
 import { Engraved, Panel, Readout } from "@/components/instrument/Panel";
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
-import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { getDictionary } from "@/lib/dictionaries";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -59,8 +58,7 @@ export default async function DesignSystemPage() {
             <Link href={`/${current}`} className="keycap keycap-action col-span-2 px-3 pt-7 pb-2.5 font-legend text-legend uppercase">
               {ds.back}
             </Link>
-            <LanguageSwitcher label={dict.nav.language} path="/design-system" className="w-full" />
-            <ThemeToggle label={dict.nav.theme} legend={dict.nav.themeLegend} className="w-full" />
+            <LanguageSwitcher label={dict.nav.language} path="/design-system" className="col-span-2 w-full" />
           </div>
         </div>
       </section>

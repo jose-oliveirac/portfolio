@@ -2,7 +2,6 @@
 
 import dynamic from "next/dynamic";
 import type { StaticImageData } from "next/image";
-import { useTheme } from "next-themes";
 import { createContext, use, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useMotionAllowed } from "@/lib/motion";
 import { StarLayer } from "./StarLayer";
@@ -78,7 +77,6 @@ export function SceneProvider({ items, children }: { items: SceneItem[]; childre
   const stage = useRef<HTMLDivElement>(null);
   const motion = useMotionAllowed();
   const webgl = useWebGL();
-  const { resolvedTheme } = useTheme();
 
   // Stop drawing the 3D scene once it has scrolled off the top
   useEffect(() => {
@@ -100,7 +98,6 @@ export function SceneProvider({ items, children }: { items: SceneItem[]; childre
             still={!motion}
             paused={!inView}
             dim={0}
-            paper={resolvedTheme === "light"}
           />
         )}
       </div>

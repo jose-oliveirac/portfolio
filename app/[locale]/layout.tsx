@@ -7,7 +7,6 @@ import { Footer } from "@/components/layout/Footer";
 import { FullOnly } from "@/components/layout/FullOnly";
 import { MobileDock } from "@/components/layout/MobileDock";
 import { Navbar } from "@/components/layout/Navbar";
-import { ThemeProvider } from "@/components/layout/ThemeProvider";
 
 // Keycap legends, readouts and the display: a wide mono, like dye-sublimated hardware legends
 const martianMono = Martian_Mono({
@@ -61,7 +60,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
   return (
     <html
       lang={locale === "pt" ? "pt-BR" : "en"}
-      className={`${martianMono.variable} ${geist.variable} h-full antialiased`}
+      className={`${martianMono.variable} ${geist.variable} dark h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
@@ -73,7 +72,6 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
         />
       </head>
       <body className="flex min-h-full flex-col">
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
           {/* Keyboard users: the first Tab shows this link and jumps straight to the content */}
           <a
             href="#main"
@@ -95,7 +93,6 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
             <Footer />
             <MobileDock links={[...links]} navLabel={dict.nav.label} />
           </FullOnly>
-        </ThemeProvider>
       </body>
     </html>
   );

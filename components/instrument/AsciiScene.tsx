@@ -28,8 +28,6 @@ type AsciiSceneProps = {
   paused: boolean;
   /** 0 = full brightness, 1 = almost dark (behind reading sections) */
   dim: number;
-  /** Light theme: draw in ink on paper instead of phosphor on glass */
-  paper: boolean;
 };
 
 /** sRGB hex -> plain 0..1 numbers, kept in sRGB on purpose (the shader writes them out as-is). */
@@ -80,9 +78,6 @@ const fragmentShader = /* glsl */ `
   uniform float glyphCount;
   uniform vec3 ink;
   uniform vec3 glass;
-  uniform vec3 paperColor;
-  uniform vec3 paperInk;
-  uniform float paper;     // 0 = phosphor on glass, 1 = ink on paper
   uniform float dim;       // 0 = full, 1 = mostly dark
   uniform float tint;      // 0 = pure phosphor glyphs, 1 = glyphs in the picture's color
   uniform float backdrop;  // how much of the picture shows behind the glyphs
@@ -133,9 +128,7 @@ const fragmentShader = /* glsl */ `
     // Static burst: random glyphs over the picture, fading out
     brightness = mix(brightness, flicker * 0.9, noise * step(1.0 - noise * 0.8, flicker + 0.15));
 
-    // On paper, ink goes where the picture is dark (a drawing), capped so pages stay light
-    float density = mix(brightness, (1.0 - brightness) * 0.8 * lit, paper);
-    density *= (1.0 - dim * 0.75) * smoothstep(0.2, 0.7, presence);
+    float density = brightness * (1.0 - dim * 0.75) * smoothstep(0.2, 0.7, presence);
 
     float glyph = floor(density * (glyphCount - 0.001));
     vec2 inCell = fract(pixel / cell);
@@ -144,13 +137,11 @@ const fragmentShader = /* glsl */ `
     // Glyph color: phosphor tinted toward the picture's color (a light touch, kept bright)
     vec3 phosphor = ink * mix(0.55, 1.0, brightness);
     vec3 colored = color * 1.25 + 0.08;
-    vec3 glowGlyph = mix(phosphor, colored, tint);
-    vec3 inkGlyph = mix(paperInk, color * 0.7, tint * 0.6);
-    vec3 glyphColor = mix(glowGlyph, inkGlyph, paper);
+    vec3 glyphColor = mix(phosphor, colored, tint);
     // Behind the glyphs, the picture itself, faint (and only where the screen is on)
-    vec3 ground = mix(glass, paperColor, paper);
+    vec3 ground = glass;
     float show = backdrop * lit * (1.0 - noise * 0.6) * (1.0 - dim * 0.8) * smoothstep(0.35, 0.9, presence);
-    vec3 base = mix(ground, color, show * mix(1.0, 0.6, paper));
+    vec3 base = mix(ground, color, show);
     // Dimmed glyphs fade toward the ground as well
     glyphColor = mix(glyphColor, ground, dim * 0.55);
     gl_FragColor = vec4(mix(base, glyphColor, coverage), 1.0);
@@ -173,9 +164,6 @@ function createAsciiPass(sceneTexture: THREE.Texture) {
       cell: { value: new THREE.Vector2(cellWidth, cellHeight) },
       glyphCount: { value: ramp.length },
       ink: { value: color("--p-color-phosphor-100", "#ece8dd") },
-      paperColor: { value: color("--p-color-bone-50", "#f5f2eb") },
-      paperInk: { value: color("--p-color-ink-900", "#1b1c1f") },
-      paper: { value: 0 },
       dim: { value: 0 },
       tint: { value: 0.7 },
       backdrop: { value: markBackdrop },
@@ -194,7 +182,6 @@ function createAsciiPass(sceneTexture: THREE.Texture) {
 type AsciiPassProps = {
   still: boolean;
   dim: number;
-  paper: boolean;
   /** Returns the current static-burst strength (0..1) after letting it fade by `seconds` */
   readNoise: (seconds: number) => number;
   /** Whether the picture on screen right now is a project screenshot (sharper settings) */
@@ -202,7 +189,7 @@ type AsciiPassProps = {
 };
 
 /** Takes over R3F's render loop: scene -> offscreen texture -> ASCII quad on screen. */
-function AsciiPass({ still, readNoise, readProject, dim, paper }: AsciiPassProps) {
+function AsciiPass({ still, readNoise, readProject, dim }: AsciiPassProps) {
   const { gl, scene, camera, size, invalidate } = useThree();
   // Three.js objects are mutated every frame, so they live in refs (created once, lazily)
   const target = useRef<THREE.WebGLRenderTarget | null>(null);
@@ -221,10 +208,10 @@ function AsciiPass({ still, readNoise, readProject, dim, paper }: AsciiPassProps
     };
   }, [invalidate]);
 
-  // Without a running loop (motion off), draw a fresh frame when the section or theme changes
+  // Without a running loop (motion off), draw a fresh frame when the section changes
   useEffect(() => {
     invalidate();
-  }, [dim, paper, still, invalidate]);
+  }, [dim, still, invalidate]);
 
   // With motion on, the screen powers on: at first load and whenever motion is switched back on
   useEffect(() => {
@@ -265,7 +252,6 @@ function AsciiPass({ still, readNoise, readProject, dim, paper }: AsciiPassProps
       uniforms.noise.value = readNoise(delta);
     }
     uniforms.time.value = clock.elapsedTime;
-    uniforms.paper.value = paper ? 1 : 0;
     // Ease the dimming so section changes fade instead of snapping
     uniforms.dim.value += (dim - uniforms.dim.value) * (still ? 1 : Math.min(1, delta * 3));
 
@@ -446,7 +432,7 @@ function Relief({
 }
 
 /** The WebGL scene inside the instrument's screen. */
-export default function AsciiScene({ images, index, still, paused, dim, paper }: AsciiSceneProps) {
+export default function AsciiScene({ images, index, still, paused, dim }: AsciiSceneProps) {
   // Strength of the static burst; Relief sets it when the picture changes, the pass fades it
   const noise = useRef(0);
   // Whether a project screenshot is on screen (sharper glyph settings); set at each swap
@@ -474,7 +460,7 @@ export default function AsciiScene({ images, index, still, paused, dim, paper }:
       <Suspense fallback={null}>
         <Relief images={images} index={index} still={still} onSwap={burst} />
       </Suspense>
-      <AsciiPass still={still} readNoise={readNoise} readProject={readProject} dim={dim} paper={paper} />
+      <AsciiPass still={still} readNoise={readNoise} readProject={readProject} dim={dim} />
     </Canvas>
   );
 }
