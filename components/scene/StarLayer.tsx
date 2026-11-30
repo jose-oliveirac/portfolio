@@ -103,13 +103,6 @@ function createSpikeSprite(color: string) {
   return canvas;
 }
 
-/** Normalizes any CSS color to #rrggbb, so an alpha byte can be appended to it. */
-function toHex(color: string) {
-  const probe = document.createElement("canvas").getContext("2d")!;
-  probe.fillStyle = color;
-  return probe.fillStyle.startsWith("#") ? probe.fillStyle : "#ece8dd";
-}
-
 /**
  * A realistic, quiet night sky over the screen, under the content:
  * - a baked layer of faint dust stars and a very faint Milky Way band (drawn once per size);
@@ -119,7 +112,7 @@ function toHex(color: string) {
  * - now and then a meteor streaking across;
  * - it moves with the scroll: layers slide up at different speeds (parallax), and a fast
  *   scroll stretches the stars into short streaks along the movement, settling when it stops.
- * With motion off it is one still frame. In the light theme the sky is drawn in ink on paper.
+ * With motion off it is one still frame.
  */
 export function StarLayer({ still }: { still: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -140,19 +133,10 @@ export function StarLayer({ still }: { still: boolean }) {
     // Scroll speed in px per second, smoothed; drives the streaks
     const scrolling = { last: window.scrollY, velocity: 0 };
 
-    // Colors: real star colors on the dark screen, a single ink on paper
-    let paper = false;
-    let points: HTMLCanvasElement[] = [];
-    let spikes: HTMLCanvasElement[] = [];
-    let streakColors: string[] = [];
-    const readTheme = () => {
-      paper = !document.documentElement.classList.contains("dark");
-      const ink = toHex(getComputedStyle(document.documentElement).getPropertyValue("--screen-ink").trim() || "#1b1c1f");
-      const colors = paper ? palette.map(() => ink) : palette;
-      points = colors.map(createPointSprite);
-      spikes = colors.map(createSpikeSprite);
-      streakColors = colors;
-    };
+    // Real star colors, one pre-drawn sprite per color
+    const points = palette.map(createPointSprite);
+    const spikes = palette.map(createSpikeSprite);
+    const streakColors = palette;
 
     /** Faint stars and the Milky Way, baked once: cheap to draw every frame afterwards. */
     const bakeDust = () => {
@@ -164,7 +148,7 @@ export function StarLayer({ still }: { still: boolean }) {
 
       // The band runs diagonally across the screen; its haze is a few very faint soft blobs
       const along = (t: number) => ({ x: width * (-0.1 + 1.2 * t), y: height * (0.95 - 0.8 * t) });
-      if (!paper) {
+      {
         for (let blob = 0; blob < 14; blob++) {
           const center = along(blob / 13);
           const radius = Math.min(width, height) * (0.18 + Math.random() * 0.12);
@@ -281,7 +265,7 @@ export function StarLayer({ still }: { still: boolean }) {
         const speed = Math.hypot(meteor.vx, meteor.vy);
         const tailX = meteor.x - (meteor.vx / speed) * meteor.length;
         const tailY = meteor.y - (meteor.vy / speed) * meteor.length;
-        const ink = paper ? "rgba(27, 28, 31," : "rgba(240, 244, 255,";
+        const ink = "rgba(240, 244, 255,";
         const gradient = context.createLinearGradient(meteor.x, meteor.y, tailX, tailY);
         gradient.addColorStop(0, `${ink} 0.9)`);
         gradient.addColorStop(0.3, `${ink} 0.35)`);
@@ -343,17 +327,8 @@ export function StarLayer({ still }: { still: boolean }) {
       });
     };
 
-    readTheme();
     resize();
     window.addEventListener("resize", resize);
-
-    // Theme toggle: new colors, and the baked layer is redrawn in them
-    const themeObserver = new MutationObserver(() => {
-      readTheme();
-      bakeDust();
-      if (still) draw(0);
-    });
-    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
 
     if (still) {
       // Motion off: one frame, redrawn when the page scrolls so the sky still sits right
@@ -363,7 +338,6 @@ export function StarLayer({ still }: { still: boolean }) {
       return () => {
         window.removeEventListener("resize", resize);
         window.removeEventListener("scroll", redraw);
-        themeObserver.disconnect();
       };
     }
 
@@ -397,7 +371,6 @@ export function StarLayer({ still }: { still: boolean }) {
       cancelAnimationFrame(frame);
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onPointerMove);
-      themeObserver.disconnect();
     };
   }, [still]);
 

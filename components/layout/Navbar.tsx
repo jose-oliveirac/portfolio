@@ -103,7 +103,7 @@ export function Navbar({ links, navLabel, home, hire }: NavbarProps) {
         >
           {/* The favicon mark: JH and its dot, no background */}
           JH
-          <span aria-hidden className="absolute top-1 right-0 size-1.5 rounded-full bg-[#8db0ff] dark:bg-[#8db0ff] [html:not(.dark)_&]:bg-[#2f6bff]" />
+          <span aria-hidden className="absolute top-1 right-0 size-1.5 rounded-full bg-[#8db0ff]" />
         </a>
 
         <nav aria-label={navLabel} className="hidden md:block">

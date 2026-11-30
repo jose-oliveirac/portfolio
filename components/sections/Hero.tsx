@@ -5,7 +5,6 @@ import { KeyLink } from "@/components/instrument/Key";
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
 import { SceneKnob, SceneTitle } from "@/components/scene/SceneControls";
 import { MotionToggle } from "@/components/ui/MotionToggle";
-import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { socials } from "@/data/socials";
 import { getDictionary } from "@/lib/dictionaries";
 import { email, resumeHref } from "@/lib/site";
@@ -109,7 +108,6 @@ export async function Hero() {
           </nav>
           <div className="grid grid-cols-2 gap-3">
             <LanguageSwitcher label={dict.nav.language} className="w-full" />
-            <ThemeToggle label={dict.nav.theme} legend={dict.nav.themeLegend} className="w-full" />
             <MotionToggle label={dict.nav.motion} legend={dict.nav.motionLegend} className="w-full" />
             {github && (
               <KeyLink
@@ -129,7 +127,7 @@ export async function Hero() {
               legend={dict.simple.key}
               glyph="square"
               variant="glass"
-              className="col-span-2 w-full"
+              className="w-full"
             />
           </div>
         </div>

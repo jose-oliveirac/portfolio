@@ -11,20 +11,13 @@ export const metadata: Metadata = {
   description: "Página não encontrada · Page not found",
 };
 
-// This page skips the [locale] layout (and next-themes), so it applies the saved theme itself.
-const themeScript = `try{if(localStorage.getItem("theme")==="light")document.documentElement.classList.remove("dark")}catch(e){}`;
-
 /** 404 for any unknown URL, as the instrument showing "no signal". It speaks both languages. */
 export default function GlobalNotFound() {
   return (
     <html
       lang="pt-BR"
       className={`${martianMono.variable} ${geist.variable} dark h-full antialiased`}
-      suppressHydrationWarning
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
       <body className="grid min-h-full place-items-center p-3 sm:p-6">
         <main className="chassis w-full max-w-2xl p-5 sm:p-8">
           <p className="border-b border-line pb-4 font-legend text-legend uppercase text-fg-3">JH-01 · 404</p>
