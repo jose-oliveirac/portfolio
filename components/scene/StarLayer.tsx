@@ -377,11 +377,19 @@ export function StarLayer({ still }: { still: boolean }) {
     let frame = 0;
     let last = 0;
     const loop = (time: number) => {
+      frame = requestAnimationFrame(loop);
+      // A calm sky only twinkles, which reads the same at 30 fps: skip every other frame then and
+      // save battery. Scrolling, a meteor or the mouse moving bring it back to full speed.
+      const calm =
+        Math.abs(scrolling.velocity) < 4 &&
+        window.scrollY === scrolling.last &&
+        meteors.length === 0 &&
+        Math.abs(pointer.tx - pointer.x) + Math.abs(pointer.ty - pointer.y) < 0.002;
+      if (calm && last && time - last < 30) return;
       const seconds = last ? Math.min((time - last) / 1000, 0.05) : 0;
       last = time;
       update(seconds);
       draw(time);
-      frame = requestAnimationFrame(loop);
     };
     frame = requestAnimationFrame(loop);
 
