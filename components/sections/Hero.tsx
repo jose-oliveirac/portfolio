@@ -47,10 +47,10 @@ export async function Hero() {
     <section id="top" aria-labelledby="hero-name" className="plate-recede relative">
       {/*
         --hero-shift pushes the name left and the controls right, so the 3D owns the middle.
-        It only uses the free space beside the 90rem plate (up to 7rem), keeping both columns
-        inside the viewport on laptops, where there is little or no free space.
+        It only uses the free space beside the 90rem plate (up to 9rem), so on laptops, where
+        there is little or none, both columns keep at least the 4rem padding from the edges.
       */}
-      <div className="mx-auto grid min-h-svh max-w-[90rem] grid-cols-[minmax(0,1fr)] gap-8 px-4 pt-20 pb-10 [--hero-shift:min(7rem,max(0rem,calc((100vw_-_90rem)/2_+_0.5rem)))] sm:px-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-center lg:gap-12 lg:px-8 lg:pt-20">
+      <div className="mx-auto grid min-h-svh max-w-[90rem] grid-cols-[minmax(0,1fr)] gap-8 px-4 pt-20 pb-10 [--hero-shift:min(9rem,max(0rem,calc((100vw_-_90rem)/2)))] sm:px-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-center lg:gap-12 lg:px-16 lg:pt-20">
         {/* The name: discreet, at the far left, so the 3D in the middle is the focus */}
         <div className="flex min-h-[calc(100svh-7rem)] min-w-0 flex-col justify-end gap-10 lg:-ml-(--hero-shift) lg:min-h-0 lg:justify-center">
           <div className="[text-shadow:0_0_18px_var(--screen-bg),0_0_3px_var(--screen-bg)]">
