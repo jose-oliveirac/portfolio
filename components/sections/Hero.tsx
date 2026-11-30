@@ -45,9 +45,14 @@ export async function Hero() {
 
   return (
     <section id="top" aria-labelledby="hero-name" className="plate-recede relative">
-      <div className="mx-auto grid min-h-svh max-w-[90rem] grid-cols-[minmax(0,1fr)] gap-8 px-4 pt-20 pb-10 sm:px-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-center lg:gap-12 lg:px-8 lg:pt-20">
+      {/*
+        --hero-shift pushes the name left and the controls right, so the 3D owns the middle.
+        It only uses the free space beside the 90rem plate (up to 7rem), keeping both columns
+        inside the viewport on laptops, where there is little or no free space.
+      */}
+      <div className="mx-auto grid min-h-svh max-w-[90rem] grid-cols-[minmax(0,1fr)] gap-8 px-4 pt-20 pb-10 [--hero-shift:min(7rem,max(0rem,calc((100vw_-_90rem)/2_+_0.5rem)))] sm:px-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-center lg:gap-12 lg:px-8 lg:pt-20">
         {/* The name: discreet, at the far left, so the 3D in the middle is the focus */}
-        <div className="flex min-h-[calc(100svh-7rem)] min-w-0 flex-col justify-end gap-10 lg:-ml-16 lg:min-h-0 lg:justify-center xl:-ml-28">
+        <div className="flex min-h-[calc(100svh-7rem)] min-w-0 flex-col justify-end gap-10 lg:-ml-(--hero-shift) lg:min-h-0 lg:justify-center">
           <div className="[text-shadow:0_0_18px_var(--screen-bg),0_0_3px_var(--screen-bg)]">
             <SceneTitle>
               {/* Typed in like a terminal session: the command, the name it prints, then the role */}
@@ -78,7 +83,7 @@ export async function Hero() {
         </div>
 
         {/* Glass control column, pushed toward the right edge so the 3D owns the middle */}
-        <div className="flex flex-col gap-4 lg:translate-x-16 xl:translate-x-28">
+        <div className="flex flex-col gap-4 lg:translate-x-(--hero-shift)">
           {/* Last on every screen: the dial and its screen come first, the call to action closes */}
           <div className="order-last">
             <HireKey
