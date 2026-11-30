@@ -65,6 +65,13 @@ function useWebGL() {
  *    and stops rendering once it is out of view;
  * 3. the starry sky, fixed, over both (StarLayer handles its own scroll parallax).
  */
+/**
+ * The 3D screen draws each picture at most 1024px wide, so it asks Next.js image optimizer for a
+ * 1080px WebP instead of the original (2880px JPGs of ~500 KB each). SVGs are already tiny.
+ */
+const screenTexture = (src: string) =>
+  src.endsWith(".svg") ? src : `/_next/image?url=${encodeURIComponent(src)}&w=1080&q=75`;
+
 export function SceneProvider({ items, children }: { items: SceneItem[]; children: React.ReactNode }) {
   const [knob, setKnob] = useState(0);
   const [inView, setInView] = useState(true);
@@ -88,7 +95,7 @@ export function SceneProvider({ items, children }: { items: SceneItem[]; childre
       <div ref={stage} aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-svh">
         {webgl && (
           <AsciiScene
-            images={items.map((item) => item.image.src)}
+            images={items.map((item) => screenTexture(item.image.src))}
             index={knob}
             still={!motion}
             paused={!inView}
